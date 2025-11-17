@@ -1,0 +1,117 @@
+
+@echo off
+REM ===================================================================================
+REM PANDUAN PEMECAHAN MASALAH & KODE UNTUK START.BAT
+REM ===================================================================================
+REM
+REM JIKA JENDELA TERMINAL HANYA MUNCUL DAN LANGSUNG HILANG:
+REM ---------------------------------------------------------
+REM Masalah ini hampir selalu disebabkan karena file tidak disimpan dengan benar.
+REM Kemungkinan besar, nama file Anda adalah "start.bat.txt", bukan "start.bat".
+REM Windows sering menyembunyikan ekstensi file ".txt", sehingga terlihat benar.
+REM
+REM --- CARA MEMPERBAIKI ---
+REM
+REM Langkah 1: Tampilkan Ekstensi File di Windows
+REM   - Buka File Explorer (folder apa saja).
+REM   - Klik tab "View" (Lihat) di bagian atas.
+REM   - Di bagian "Show/hide" (Tampilkan/sembunyikan), centang kotak "File name extensions" (Ekstensi nama file).
+REM   - Sekarang Anda akan melihat ekstensi file yang sebenarnya (misalnya .txt, .exe, .jpg).
+REM
+REM Langkah 2: Ganti Nama File dengan Benar
+REM   - Cari file `start.bat.txt` Anda.
+REM   - Klik kanan pada file itu dan pilih "Rename" (Ganti Nama).
+REM   - Hapus `.txt` dari akhir nama file, sehingga namanya hanya `start.bat`.
+REM   - Tekan Enter. Windows akan menampilkan peringatan tentang mengubah ekstensi file. Klik "Yes" (Ya).
+REM   - Ikon file sekarang akan berubah menjadi ikon roda gigi atau skrip.
+REM
+REM Langkah 3: Jalankan Kembali
+REM   - Klik dua kali file `start.bat` yang sudah benar namanya.
+REM   - Jendela sekarang seharusnya tetap terbuka.
+REM
+REM ===================================================================================
+REM KONTEN UNTUK FILE `start.bat` (Salin semua di bawah ini ke dalam file Anda)
+REM ===================================================================================
+
+TITLE Peluncur Editor Video AI
+
+REM --- Tes Awal: Memastikan skrip berjalan ---
+ECHO.
+ECHO Halo! Jika Anda bisa membaca ini, file `start.bat` Anda sudah berjalan dengan benar.
+ECHO Tekan tombol apa saja untuk melanjutkan proses penyiapan...
+ECHO.
+PAUSE
+CLS
+
+ECHO.
+ECHO  ************************************
+ECHO  *  Memulai Aplikasi Editor Video AI  *
+ECHO  ************************************
+ECHO.
+
+REM --- Langkah 1: Periksa apakah npm (dari Node.js) sudah terinstal ---
+ECHO Memeriksa prasyarat (Node.js/npm)...
+npm -v >nul 2>nul
+IF %ERRORLEVEL% NEQ 0 (
+    ECHO.
+    ECHO [KESALAHAN] Node.js dan npm tidak ditemukan.
+    ECHO Anda perlu menginstal Node.js untuk menjalankan aplikasi ini.
+    ECHO.
+    ECHO Silakan unduh dan instal dari: https://nodejs.org/
+    ECHO.
+    ECHO Setelah instalasi, jalankan kembali file start.bat ini.
+    ECHO.
+    PAUSE
+    EXIT /B
+)
+
+ECHO Prasyarat terpenuhi.
+ECHO.
+
+REM --- Langkah 2: Instal dependensi proyek ---
+ECHO Menginstal dependensi proyek... (Ini mungkin perlu waktu beberapa saat)
+ECHO.
+npm install
+
+REM Periksa apakah instalasi berhasil
+IF %ERRORLEVEL% NEQ 0 (
+    ECHO.
+    ECHO [KESALAHAN] Gagal menginstal dependensi.
+    ECHO Pastikan Anda memiliki koneksi internet dan coba lagi.
+    ECHO.
+    PAUSE
+    EXIT /B
+)
+
+ECHO.
+ECHO Dependensi berhasil diinstal.
+ECHO.
+
+REM --- Langkah 3: Jalankan server pengembangan ---
+ECHO.
+ECHO ===================================================================================
+ECHO.
+ECHO                               !!! PENTING !!!
+ECHO.
+ECHO  Server akan segera dimulai. Jika browser tidak terbuka secara otomatis:
+ECHO.
+ECHO    1. Cari baris di bawah ini yang terlihat seperti ini:
+ECHO       >>   Local:   http://localhost:5173/
+ECHO.
+ECHO    2. Tahan tombol 'Ctrl' pada keyboard Anda lalu KLIK KIRI pada link http://...
+ECHO       ATAU, salin link tersebut dan tempelkan ke browser Anda.
+ECHO.
+ECHO    3. JANGAN TUTUP JENDELA INI! Ini adalah server aplikasi Anda.
+ECHO.
+ECHO ===================================================================================
+ECHO.
+ECHO Memulai server pengembangan...
+ECHO.
+
+npm run dev
+
+ECHO.
+ECHO Server pengembangan telah dihentikan atau gagal dimulai.
+ECHO Jendela ini akan tetap terbuka agar Anda dapat melihat pesan apa pun di atas.
+ECHO Tekan tombol apa saja untuk menutup jendela ini.
+PAUSE

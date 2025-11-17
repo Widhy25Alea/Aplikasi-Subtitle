@@ -1,0 +1,5 @@
+{
+  "name": "AI Video Subtitle Generator",
+  "description": "A professional-style video editor interface that uses AI to automatically generate and add subtitles to your videos in Indonesian. Features include automatic transcription, subtitle timing, and SRT export.",
+  "requestFramePermissions": []
+}
